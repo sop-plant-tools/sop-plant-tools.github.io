@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Schoenite → SOP </title>
+  <style>
+    /* ── Design tokens (Exact Kainite + Epsomite Theme) ───────── */
+    :root {
+      --bg: #eef2f3;
+      --surface: #ffffff;
+      --surface2: #f4f7f8;
+      --ink: #0d1f26;
+      --ink2: #334e5c;
+      --mute: #6b8290;
+      --line: #d0dde1;
+      --accent: #1b6b73;
+      --accent2: #0f4a51;
+      --k: #c0516a;
+      --e: #3b7bbf;
+      --c: #c98e20;
+      --w: #4f9ea3;
+      --ok: #1a7a4e;
+      --ok-bg: #e3f7ee;
+      --bad: #b3261e;
+      --bad-bg: #fce8e6;
+      --warn: #7a4f00;
+      --warn-bg: #fff3df;
+      --input-bg: #fffde7;
+      --input-border: #d8cb84;
+      --input-hover: #c4b568;
+      --shadow: 0 1px 4px rgba(0, 0, 0, .07), 0 6px 20px rgba(0, 0, 0, .06);
+      --shadow-s: 0 1px 2px rgba(0, 0, 0, .06);
+      --r: 12px;
+      --r-s: 8px;
+      color-scheme: light;
+    }
+
+    /* ── Base ────────────────────────────────────────────────── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-padding-top: 20px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      padding-top: env(safe-area-inset-top, 0);
+      padding-bottom: env(safe-area-inset-bottom, 0);
+    }
+
+    /* ── Layout ──────────────────────────────────────────────── */
+    .app {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 22px 16px 60px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .branding h1 {
+      font: 700 22px/1.2 Georgia, "Times New Roman", serif;
+      color: var(--accent);
+    }
+
+    .branding p {
+      color: var(--mute);
+      font-size: 13px;
+      margin-top: 3px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6.2fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media(max-width: 860px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── Cards ───────────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font: 600 12px/1 Georgia, serif;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .card-title svg {
+      flex-shrink: 0;
+    }
+
+    /* ── Batch weight row ────────────────────────────────────── */
+    .batch-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 100px;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .batch-row input {
+      font: 700 28px/1.1 system-ui;
+      color: var(--ink);
+      padding: 9px 12px;
+      text-align: right;
+      background: var(--input-bg);
+      border: 1.5px solid var(--input-border);
+      border-radius: var(--r-s);
+      transition: border-color .15s, box-shadow .15s, background .15s;
+    }
+
+    .batch-row input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+
+    /* ── Form controls (User Inputs highlighted in light yellow) ── */
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--mute);
+      margin-bottom: 3px;
+      letter-spacing: .01em;
+    }
+
+    input[type=number],
+    input[type=text],
+    select {
+      width: 100%;
+      min-width: 0;
+      font: inherit;
+      color: var(--ink);
+      background: var(--input-bg);
+      border: 1.5px solid var(--input-border);
+      border-radius: var(--r-s);
+      padding: 7px 9px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      transition: border-color .15s, box-shadow .15s, background .15s;
+    }
+
+    input[type=number] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    input[type=number]:hover,
+    input[type=text]:hover,
+    select:hover {
+      border-color: var(--input-hover);
+    }
+
+    input[type=number]:focus,
+    input[type=text]:focus,
+    select:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+
+    /* Readonly inputs and derived states (Not editable yellow) */
+    input[readonly],
+    input:disabled {
+      background: var(--surface2) !important;
+      border: 1px solid var(--line) !important;
+      color: var(--ink2) !important;
+      font-weight: 600;
+    }
+
+    /* ── Input vs Output Separation Elements ──────────────────── */
+    .legend-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--mute);
+      flex-wrap: wrap;
+    }
+
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 11.5px;
+    }
+
+    .pill-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .in-dot {
+      background: var(--input-bg);
+      border: 1.5px solid var(--input-border);
+    }
+
+    .out-dot {
+      background: color-mix(in srgb, var(--accent) 18%, #fff);
+      border: 1.5px solid var(--accent);
+    }
+
+    .section-header {
+      font: 700 11.5px/1 Georgia, serif;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      border-radius: var(--r-s);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .in-hdr {
+      background: #fff9db;
+      border: 1px solid #e8db9b;
+      color: #795548;
+    }
+
+    .out-hdr {
+      background: color-mix(in srgb, var(--accent) 12%, #fff);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+      color: var(--accent2);
+    }
+
+    .sec-badge {
+      font-size: 10px;
+      font-family: system-ui, sans-serif;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 10px;
+      background: #f0de7e;
+      color: #5c4308;
+      letter-spacing: .03em;
+    }
+
+    .sec-badge.out {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .card-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      font-family: system-ui, sans-serif;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: auto;
+      letter-spacing: .04em;
+    }
+
+    .card-badge.in-badge {
+      background: #fff59d;
+      color: #6d4c06;
+      border: 1px solid #dfd284;
+    }
+
+    .card-badge.out-badge {
+      background: color-mix(in srgb, var(--accent) 15%, #fff);
+      color: var(--accent2);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+    }
+
+    /* ── Parameter grids ─────────────────────────────────────── */
+    .params-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .params-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .param-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .derived-display {
+      background: color-mix(in srgb, var(--accent) 8%, var(--surface2));
+      border: 1px solid var(--line);
+      border-radius: var(--r-s);
+      padding: 7px 10px;
+    }
+
+    .derived-display .dd-label {
+      font-size: 11px;
+      color: var(--mute);
+      margin-bottom: 2px;
+    }
+
+    .derived-display .dd-val {
+      font: 600 15px/1 system-ui;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ── Lab analysis table ──────────────────────────────────── */
+    .lab-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      font-size: 13.5px;
+    }
+
+    .lab-table th {
+      padding: 5px 6px;
+      text-align: right;
+      border-bottom: 2px solid var(--line);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--mute);
+    }
+
+    .lab-table th:first-child {
+      text-align: left;
+      width: auto;
+    }
+
+    .lab-table td {
+      padding: 4px 3px;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+    }
+
+    .lab-table td:first-child {
+      text-align: left;
+      color: var(--ink2);
+      font-size: 13px;
+      padding-left: 2px;
+    }
+
+    .lab-table td input {
+      width: 100%;
+      padding: 4px 6px;
+      text-align: right;
+      font-size: 13.5px;
+    }
+
+    .lab-table .ro-total td {
+      font-weight: 600;
+      border-top: 2px solid var(--line);
+      border-bottom: none;
+      padding-top: 6px;
+    }
+
+    /* ── Composition bar ─────────────────────────────────────── */
+    .comp-bar {
+      display: flex;
+      height: 32px;
+      border-radius: var(--r-s);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-s);
+      margin: 4px 0 10px;
+    }
+
+    .comp-bar div {
+      min-width: 2px;
+      transition: flex .4s ease;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 14px;
+      font-size: 12.5px;
+      color: var(--ink2);
+      margin-bottom: 14px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    /* ── KPI chips ───────────────────────────────────────────── */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 0 0 14px;
+    }
+
+    .kpi {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-s);
+      padding: 9px 12px;
+    }
+
+    .kpi-val {
+      font: 700 18px/1.1 system-ui;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--mute);
+      margin-top: 2px;
+    }
+
+    /* ── Gauge ────────────────────────────────────────────────── */
+    .gauge-wrap {
+      margin: 4px 0 2px;
+    }
+
+    .gauge-track {
+      height: 8px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gauge-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width .4s ease, background .3s;
+      min-width: 2px;
+    }
+
+    .gauge-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--mute);
+      margin-top: 2px;
+    }
+
+    /* ── Status pill ─────────────────────────────────────────── */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      letter-spacing: .02em;
+    }
+
+    .pill.ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .pill.bad {
+      background: var(--bad-bg);
+      color: var(--bad);
+    }
+
+    .pill.ok::before {
+      content: "✓";
+    }
+
+    .pill.bad::before {
+      content: "✕";
+    }
+
+    /* ── Output table ────────────────────────────────────────── */
+    .out-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .out-table td {
+      padding: 6px 4px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13.5px;
+      vertical-align: middle;
+    }
+
+    .out-table td:first-child {
+      color: var(--ink2);
+      font-size: 13px;
+      padding-right: 12px;
+      width: 58%;
+    }
+
+    .out-table td:last-child {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .out-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .out-table tr.sh td {
+      font: 600 11px/1 Georgia, serif;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding-top: 13px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid var(--line);
+    }
+
+    .out-table tr.hl td {
+      background: color-mix(in srgb, var(--accent) 6%, var(--surface2));
+    }
+
+    .u {
+      font-weight: 400;
+      color: var(--mute);
+      font-size: 12px;
+    }
+
+    /* ── Salt details ────────────────────────────────────────── */
+    details.salts {
+      margin-top: 10px;
+      margin-bottom: 12px;
+    }
+
+    details.salts summary {
+      cursor: pointer;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13px;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    details.salts summary::before {
+      content: "▶";
+      font-size: 9px;
+      transition: transform .2s;
+    }
+
+    details.salts[open] summary::before {
+      transform: rotate(90deg);
+    }
+
+    .salt-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      margin-top: 8px;
+      font-size: 12.5px;
+    }
+
+    .salt-tbl th {
+      padding: 4px 6px;
+      text-align: right;
+      border-bottom: 1px solid var(--line);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--mute);
+    }
+
+    .salt-tbl th:first-child {
+      text-align: left;
+    }
+
+    .salt-tbl td {
+      padding: 4px 6px;
+      text-align: right;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .salt-tbl td:first-child {
+      text-align: left;
+      color: var(--ink2);
+    }
+
+    .salt-tbl tr:last-child td {
+      border-bottom: none;
+      font-weight: 600;
+    }
+
+    /* ── Alerts ──────────────────────────────────────────────── */
+    .alert {
+      border-radius: var(--r-s);
+      padding: 8px 12px;
+      font-size: 13px;
+      margin-bottom: 9px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      line-height: 1.4;
+    }
+
+    .alert-warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .alert-err {
+      background: var(--bad-bg);
+      color: var(--bad);
+      border: 1px solid var(--bad);
+    }
+
+    .alert-icon {
+      flex-shrink: 0;
+      font-size: 14px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--line);
+      margin: 12px 0;
+    }
+
+    /* ── Print button ───────────────────────────────────────── */
+    .print-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--r-s);
+      padding: 7px 16px;
+      font: 600 13px/1 system-ui, sans-serif;
+      cursor: pointer;
+      transition: background .15s;
+      white-space: nowrap;
+    }
+
+    .print-btn:hover {
+      background: var(--accent2);
+    }
+
+    .print-btn svg {
+      flex-shrink: 0;
+    }
+
+    /* ── Print header (hidden on screen) ────────────────────── */
+    .print-header {
+      display: none;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       PRINT STYLES (Exact Single-Page A4 Sheet from Kainite Planner)
+    ═══════════════════════════════════════════════════════════ */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 7mm;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background: #fff;
+        font-size: 9.5px;
+        line-height: 1.35;
+        color: #000;
+        padding: 0;
+      }
+
+      .print-btn,
+      .top-bar,
+      .print-hide,
+      .comp-bar,
+      .legend,
+      .kpis,
+      .qc-table,
+      details.adv,
+      .gauge-wrap,
+      .legend-bar,
+      .section-header,
+      .card-badge {
+        display: none !important;
+      }
+
+      .pill {
+        font-size: 8.5px !important;
+        padding: 1px 6px !important;
+      }
+
+      .print-header {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 2px solid #222;
+        padding-bottom: 4px;
+        margin-bottom: 6px;
+      }
+
+      .print-header h2 {
+        font: 700 15px/1.2 Georgia, serif;
+        margin: 0;
+        color: #111;
+      }
+
+      .print-header .ph-meta {
+        font-size: 9px;
+        color: #555;
+      }
+
+      .app {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .grid {
+        display: grid !important;
+        grid-template-columns: 310px 1fr !important;
+        gap: 8px !important;
+      }
+
+      .card {
+        box-shadow: none !important;
+        border: 1px solid #aaa !important;
+        border-radius: 4px !important;
+        padding: 5px 7px !important;
+        margin-bottom: 5px !important;
+        break-inside: avoid;
+      }
+
+      .card-title {
+        font-size: 9px !important;
+        margin-bottom: 4px !important;
+        color: #222 !important;
+      }
+
+      .card-title svg {
+        display: none !important;
+      }
+
+      input[type=number],
+      input[type=text],
+      select {
+        border: none !important;
+        background: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        font-size: 9.5px !important;
+        font-weight: 700 !important;
+        color: #000 !important;
+        -webkit-appearance: none;
+        -moz-appearance: textfield;
+      }
+
+      .batch-row {
+        margin-bottom: 4px !important;
+      }
+
+      .batch-row input {
+        font-size: 13px !important;
+        padding: 0 !important;
+      }
+
+      label {
+        font-size: 8.5px !important;
+        margin-bottom: 1px !important;
+        color: #444 !important;
+      }
+
+      .params-2,
+      .param-row {
+        gap: 4px !important;
+      }
+
+      .derived-display {
+        padding: 2px 4px !important;
+        border: 1px solid #ccc !important;
+      }
+
+      .derived-display .dd-label {
+        font-size: 8px !important;
+      }
+
+      .derived-display .dd-val {
+        font-size: 9.5px !important;
+      }
+
+      .lab-table {
+        font-size: 8.5px !important;
+      }
+
+      .lab-table th {
+        font-size: 8px !important;
+        padding: 1px 2px !important;
+      }
+
+      .lab-table td {
+        padding: 1px 2px !important;
+      }
+
+      .lab-table td input {
+        font-size: 8.5px !important;
+        padding: 0 !important;
+      }
+
+      .out-table td {
+        padding: 1.5px 3px !important;
+        font-size: 9px !important;
+      }
+
+      .out-table td:first-child {
+        font-size: 9px !important;
+      }
+
+      .out-table tr.sh td {
+        font-size: 8.5px !important;
+        padding-top: 4px !important;
+        padding-bottom: 2px !important;
+      }
+
+      .u {
+        font-size: 8px !important;
+      }
+
+      .salt-tbl {
+        font-size: 8.5px !important;
+        margin-top: 3px !important;
+      }
+
+      .salt-tbl th {
+        font-size: 8px !important;
+        padding: 1px 3px !important;
+      }
+
+      .salt-tbl td {
+        padding: 1px 3px !important;
+      }
+
+      details.salts summary {
+        font-size: 8.5px !important;
+      }
+
+      .alert {
+        padding: 2px 6px !important;
+        font-size: 8.5px !important;
+        margin-bottom: 3px !important;
+      }
+
+      .divider {
+        margin: 4px 0 !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- ── Top bar ─────────────────────────────── -->
+    <div class="top-bar">
+      <div class="branding">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+          <img
+            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMsAAABeCAYAAACNUODDAAAQAElEQVR4AexdCYBN1Rv/nXvfm90aIpSsM0NSQimyzIwlu0gbqURmxhalpKas2cLMIJH+1iwlCZkxdkklCjNkS/Z9m/Ut9/y/7/A0NGOexLzRvd6Ze++5Z/nOd77f+c7ynUODeZkcMDngFgdyDSyVQie0CAqbsDwwZPwy05k8yEkGKjeaHBcUGvOiW1J9iwLlGliEJivoVr8wco1N52fywHp9HmhW31DCQGVyufbLNbBACpvhSIfpTB64KwMCyMg1pFDGuQcWytz8mRzISxzIASx5qSgmrSYHbi0HTLDcWv6aqd9BHDDBcgdVplmUW8sBEyy3lr9m6ncQB0yw3EGVaRbl1nLg5sBya2kzUzc54FEcMMHiUdVhEuPJHDDB4sm1Y9LmURzwULAIaLo3dIsvhGaBeZkc8AQOeCBYBKR0IvnUdpw9tA721JMgxMC8TA7kNgduKVj+SeFYk6ScTsKBn8fh8LbP8ecvMbClHCO86P8kOTOOyYF/jQMeBxZIB3zyl0axiq1xV5lQOOzJcNrT/rUCmwmZHPinHPA4sEgpYfEuSEAJgf9dlVCsQmv4FrgP0nD+0zKa8UwO/Csc8DiwqFIZDhqrHIeXb1EUKvUEeQly5s/kQO5ywDPBIjR4+RUnV+yyRpG5yyUzd5MDxIHcBAtln/1PSgM8KwaYQMmeS+aX28kBjwXL7WSCmZfJAXc4YILFHS6ZYUwOEAdMsBATzJ/JAXc4YILFHS6ZYUwOEAc8GCxEnfkzOeBBHDDB4kGVYZLi2RwwweLZ9WNS50EcuCPBYhgSdocTGRkOpKTZkZxqQ3KKDRfJ8Z3fU8nfZnPC4TBgyOzXciR9S0mzIcPmuOlqo6TgdBqw2Z1IS3cgJRNdijZ6Z780opvDcFiOk13GTDuXx0nlzSoMx+U0bp2T4LyZ35xXVjTcSX53DFi40tLS7biQnAGuvEIFfFG+TGHUq1UGT9WviFZhgWjbOEjdm9argNrVS6NUifwI8PdSoOJ4HN9BwswA4UrmuxACDR4riwcq3a3SZf8bcSxEDFwGKAPBatVxd5EAVAu+G2F1yqFFSCW0aRSkaGvRsBJCye/BwLtR7C5/WCy6AjoDKYOAzWXk9EAX03lXIT80a1gRhQr4ICvAa5qAn58X/Mn5+ljhQ87Ly6LS5bRvxum6Bk6fSAHTcjElQ/Ge76ohogaBQeqil8PldZd3wXKZ81wh3LpqJNQPVS6ByI41EfvhU/h6Ugcs+/wF/G9UK0wc9BTGv98EYwc2VvdJg5th9ti2WDmrE76Z/Cz5NUXXZx8Bx/f1sSA1zaEq/uz5dASWLQIOzwLNrf3lbN26sYCnkFYqRMBtXLc8PuhVj+hpjSVTn8NCou/TYS0Q80FTjHuvsaKNn6eQ39efdEDCzI6YM64tBvepr4BUplQBgCQvOTUD5y9mKK30YuuqmEBlLVOyIGmsq7UjA6tYEX+88epjlEYDjHm3kQo76+M2mB/Tjuhohc9H5uymj26NLye2x1eTnsGXE9pjHsX9YvzTmDGmNaaNaInJQ5oR/5pgUO/6eKvr43ix9YOqIbqnWD4CkwYufyo1YkwP8vil5WX606m7wq0jt85caXNIuN7q9gRCnyiLe+7Oh31/nsXsb7bhw+g16D14OV7osxAvvrEQ/YbFYUjsWsxdsh1nCRDNqXUeGFkXX018RoFoaL8GePWZh9HjpVoY2q8hvL10aj2vFsbr8Y01GwtISaIhsmMtzBn7NCYPbY7O7R5C9SolVEu/cctBxM78Ce+OXolu736L53p9iS5vL8Y7oxIw9rONWLnxDxQp7IdObaspIC0iUHMa/V+vo/wGv9EQndpUUxqFNeC19OiawOkzqfhk1s8YQ+lNoLwmzf4Z85cmIoO6lI88cA9qVM3ZMb0nTqXg0JHzBNJ0eCvN6E/luAePPlQKT5LmbkqamssW2Yn41bchZoxuo8A19aMWGNC9LmpWLQkihxohu6IXefTKk2BhsU2lPn9guSKIJo3BLXKdmveRUFtUNew5cAYR7y9F+4j5eHtkAj6ZvRkLliVi/U8HsO7HA/ji2+1g4ek/IgHP9JiPp16ZhaET12Hn3lOoXKEYnm9ZFVE96+Gd7nXAeXCiWQkk+1/rnE6pxkvtmgRjOrXK/V6rjXL3FboSbNGKXWhHdHXutwjDJ6zDtAVbsXT1bnz/y0HErduD6V/9ilFTNiIyailadJmDjgRuBjyPT1gww1+ogaF9G6Dz09UIdFaw/5XEr3mw03jsOAn6H4fO4ZftR1X5p87fgs5vLsKmrYevCZ3169ETyUTLMrzS/xtFS+tuc9G08yw0e3U2+g6Nw5pNB/4WUdcFilAXsfbDpdH1ueqYOaaN0s5cR2qcSF3dv0XKAx55Eiw8cK9XqwymDm+BBrXvv4rNu/afRvf3luLr+J1qQO/nY0GBfN7IR2MTP18r2OXz9yY/H/A3J1Vc0p5TCjzP9vwSfYYsx25KA//gYo3CgtLvtccxon8YypQqeFUqMxb+ijeHx2PLjqPKPDQgwJvo8EYAjSn8aDzBY4v85MfOi7QZd7fWbPpDaZs2JKSffrEZrE3h5kU9UxqfaPAibeDjbYEv5VGA0ufx0659J+HOxWlYLZfSAL1k2B04T+PCxN0nVaPTjbRi70HfgUGZXXpcFgY6dzG5AfIlWnick114T/XPc2DhlrRyxWIY/mZDlKB+8bWMnb9kB5L2nAQLHFeyEOLaIFfehRDggSoLUn5/bzWY5vjcii5bswc3enFL3rFNNXR77hGWq6ui8wTC5C9+UZrAn0DL3aTsKQN1WwSYfgaQLwnXH4fPYXDsOtXK/0ldoqsSv8EXzjs9w/3NdDyQZ8fxLLqm6FI8I+AZhqG6doNj1uQIZO7OcveWAcPpuaut4SFXngILz/hwK/n68zVQvGhAliwsUSxACSprjCwDXMeThTMfCcChYxfw5rA4LIzbeZ3QV39iEFe4vzC6v/DI1R8uvzHdTLONWmYap1/2de8mhAALpx9pye/W7kGPD5bh4NEL7kW+NpSgeQLys9kN+nvzP25seEZxFY2xfvrtsFsJPtOsCnjmj3nmVgQPCZSnwCKpfgvRNOmj1Upmy74OVBEvU3+eZ19SUu1qHSDbwNl8YMHktQ5uLbckHssm1NXe3K2o+UBJpdGu/nLpjdN8v8eTamDM3aAMGmTfaMsqhFDdya1E04fjVyOd0tDI71ION/b3H0bLMhPWEtw9+2WHe7ziRBo/WR7cPbtRHnDc3HJ5CizcJnJLxoKXHcO42xLVqz5iopqqKUwOx10gO83787O7jjXB6XNpiJ3xo4rCXSGpnrL+w9rC18+a9cfLvlWo+/gZTbf261IbpYrnB8+YMXCMbBYVL0f7282XNEzC9/vxHXUVLTSe0DVSF38LdXs9uHHaT7OP7ubK9aRpeUv88ha1ELSeYNDUZ879bW65eC2AB5U8rVmksD/OX0hX05es/t1p0RggP/16GHMWb0fSvlOwXEcouaVOp/WEnISlMK259KAp6QWx7fHRW6EIebysmk5lQKfTVDgLHQPveukIIWgNQ+B/X27FcuqWnaN1F438kIsX5393Nl3jrMhKz7DTstH1mp+sYuWuX54CiyBqeTX79/2n3OIaD0br1LhXLZhNosWzPrRAx2sD3KrxKjOnxTNrLKBZJSiEUMAcOGYlDWJ3gFffswrHfromkLT3FLg7xu85uaK0Qs9dxom0YDr23cZ4oVVVVChTGJQlkmk1PCXVBtaGPE7LKi3WfNt/P6EG/PsPnqOJitzTLgxujcpf8f67siI1S7+t1GWzUTcSyD26cYMXid8NxsjF4BpJUgqNQ6bO26L66zdCCpuQvPFqbfAK9pxxbWg2LQTPNq9CayCXBJSBw/Za104MsBAw6HKqUqtVw69Jx/AlrefcCF3eXhY0rV9B0cPaZsrQFuj/+hMIoYVVNmex2ZwEHpuyJ7u2u2a16GD6clveePzF3cqaVe9xq+i8Drbgu0SA6pN+yCuXllcIddHJffSVG/dj2IT1quV1+bt75zFPYLmieLbFA7QWEqrMNz6l1fXITjXxQKVi1EJrSji5S+QSThZIIXKCi6BuBTDq0+9pcXGvu+RcFY5n4p4gTRj+Yk1aQ2qJudHtMHpAIzzdNBgliuZT5eUxDk9Rc2vOkRVt/HCbHefPWpTpyR/gpUxdSt9TIEcqduw+oSwojhy/CG6EcozgQQHyHFhYZpnJvMAXSVOoe29gUJkV3wvm90GdGvfhTVpIZJunqR+1RHjHGkrj2B1OpKTZ4QJNVvEz+zFd52hc1I8WHtlCwHaDkwqZ0+Ln+0oWQOuwQIwhwMyPbYcxAxujVWggmOYU6qZxi87hbqXjsR0bmLocg4MXSzl/L9JsjeqUxydDmqNR3fLXJYPDz160Da+98y22Jh6/Ym1x3Uge9jHPgYX5x60pL3AtW70br/ZfhMlzNuPE6RT+dFOOV/cfe6gUtZJPYO74p1Wr/mSt+8AtOWsadxK3WnU1iTDq043K5itu/V7SODc/kOU1mpYhlZTRIncluUt5X8mCaiGVJyzcoe2fhGEr5RpVS+IRcrWqlQLbgb3cvhre71UPs8a2xafDmqMW+WeVNgON7fOmzd+C53t/hYFjV9FKfzJ4Ni+r8J7ulyfBwkwVQoAH6n8euaCMIl+gyhg7bRN27TvNn2/aFS7oC27Fpw5viVHvhIIHr9y6cvcjp8StFo1aTg0JG/YrGzW2CPiS+ug8FZ1TXHe+My09O9dSNlddn62uhO9mtVh2+d5FfODp7kvWxm2Vjdeg3g3wSruH8GDQ3SpaBo2rzl9Mx5ETF/HztiNYFL8Lo6dsRKd+X+PZngvwwfg1ajxn1TVleqMi5cE/eRYsLl6zhvHz9cKeP89QBW1Q1rsvUSXNWbwN+w+edQW7wftfwVnwW4cF4fNRrRD6RDm19+Wvr9k/CcFgtiqzlYQN+9B3WDzahc/DOyMTwGMu7q5lH9u9L2xZPSC8LsbTmlJRmhq/FYBhOgeMSkC/oXF4Y0gceg76DuHvLcXrA5eQVv8GHfsuRLuIecros+3r88C87z34O3z82UZlZHnmfJoCs68P8UIT7hXMQ0PlSbDwjBWreBdPSS7hQ7NKAf7eah/KKpoAeHtEAlXifLz81iJ8Qt20rbTqzS2gK86N3osXCaAZq4aoUa2kGmhnFZ9punYamruMrAEZ1AcOn8OMr39FtwHfou3rc/HWRyuwcHkSDpJ2zCo9d/2erHkfPuxdHzxB4O74yt20WZuy2c/cJTswb2kiFn6XhMUrd2HJqt8RT13MNZsOYPuuEzh87CJOnklRvPGirmj+AG/4+1phteg06ZW3QeLileZ6yEt3ntHKatGbq8RKXSAWTl9a5T5Pi3UrqFUfFL0GL/T5isAzT3UJ4mghj/do3GiZCxf0U2b7PLZhYFwbXwhBmgRZTgho9I2nidnimQH0x+HzmLXoN2Xl63CccwAAEABJREFU3IaAw6DmSYHN24+ABRQ3eIXSVHOHZpXhNIwbjHn94EIIZRWdz99LmdoE0J2tpNkxnxkQbFHBpisMEq4bLh/uwCtPgYVbTZ4J4tmX5g0qUiuWvWAIIahV0y5XtDeFdWLbzhNqMqD7+0vRlrpEPT/8Dtyy3whweL2m5oOkXRxX581ai7cJTxzcTJmy8LRqdvLCwsSahltfFrRzF9PAoB46YR06vbEQz0TOBz//sPUQ3J1Y4Lxa0kxZgXw+WYKVv5vu5jiQp8DCrTm3XnVoLeKVZx4CCxoDKCcWEG7U+glrG97bYqGB5lEajH5Fg+4+Q5aTxpmvNA4vluWUFn8ve29hOJ2SH684poN3RvI+Gza1sV8DpisBr3kQgkGtXwI1dV043rZdJ9X+mpffXKQGyLNJA6Wk2a6J+ffX0sXzg1t+5tPfv5o+N8uBPAUWLizPRvGe+yBaWOQDKLjlZT/+5q7jlp1Bx318b28L2CR/ytzNqqvG6zc5CZvg/l4WmdkuA+T5lg+g/L2FkKHMObIImI0XJ8vdGAY1ax2n08AWGmsNGL1S7W7cRmODbKJe9hYQV2P4sr95+zc4kOfAkrnQvOrOe8lT03NudTPHy/x8aSyhU3/cGydprYb36/O248xhrn3+k8Ybuiau9b7yXqJYPrzZ9XGl+W5mhoqB40ezSAzojb8cQp/By7GXZv2uZHTNw7GTF5GSbgeNqGFe/z4H8jRY2HZqRP8QdSoLH8HDXaGbYREPwHl8/Nn8rWDtlVVaiXtOgg+bsFqvz7pQmmbm/Ss8GZDKApxVYm76adRV4wH27j9O0xgr+w1p3yT8rg7g4PA5JX2j2jin9P4L369f43mAAzx+mPhhM7RvWhk2ZZ5iQ3aWuu4UxyC0+FLXjLtq14bn2bXhE9crIAmRvWZxxWv/VBWMf68JgqnLyPvWb0bLuITblzSNK/3M97U/HsCcb7aBNd51SaNuGlNusfDfzClk/UzBs/7wH/TN82DhOitRLECZpgzvF4IaD5SELcMB1jTKxD2rOWaOdI1z0oCd7Z4K5PdB9xdqgDVC5iBHqYvzxtDl2PDzn7BY9cyfrvtc79EymDK8BSIoTT447zytdPP2AJ4ty2lsxAkzSBhkXJ5HHy6lzhBj/8yON4K9PWIFeAEwK5BnDsvPnCY3CPyck9MIU0xrTuH+C9/vCLC4Kqr9U5XBZhnjopqgeYNKKFLYT2kbXoXmbhULaToBiYWPB9/8zqb550iAuTVuWLssppJg82yWK02+L129G6+89Q3i1+0D20qR/LB3tu7aD7zS/nb3OuDD7QZ0rwseZ/EiakqqHedpLSgl1abWVjJsTmWKzzSmpF36xgC+q6CvAvCED5666uyBU2dTMXLyBvCK+bFTKX8zJWGt4KTGgoXdTpMPXG7OC1SAe92wEOZyFMzvq/bZMA8zaMKCGyBOz0mTDzejwTntvObyNFi40tb9dACf0kzWzK9/w0+/HVHrEgyUCYOewrJpL2DSoGbgbbx8EB+bv/MJk8WLBqAcTf8+Xr20OjqVBXjGmDbqhMXqVS7tyUghQV62eg9effsb8HoMH5fk72cFg8qdSj52MhkL45IwadbPWJywC7v/OIOSNLXb/cUaWDChvTqEbsTboejS4WHw+Kbmg6XAVsasJR+odDcaPFYGL7d7CCPeCsGXE59Ri6Fsr8Z5HzxyXk0tsz1c9PQfkZ7uAK/b8LfMTiNiWYPwyTV3F/FH6RL5UbfWfRjZPwz1H7s/c9Bsnzld3tHZhegMKlcExWnyoiBpXz9fL3jR6ny2Ee/AD3kOLELQijKtIrNpRbd3v1UtftTYNepsrU59F6Jl1y/Qd1icWh0/dioZDWvfj96vPAY+iG8mAWLptOexft7LiJv+orKaHfdeY4STANeoeg8OH7tA2mMvhk9ar9Y3Ij9Yiri1e9U4wNfHct3q564Nn9bIgeLX78NzPb9E70HL1WmYDLb2EfNosXEBhsSuQ9y6veAVcN4pyYf5cTdtbvTT6jjZdXNfxqLJHQi4rTCoT32174YPrONdmGzvxjNiHSjtYRPX4ff9p+FPQst7fDjfzI41Cnf7+napjcFvNMDod8IQ/X5TDH8zRAGRz/liQLvjGBx9iIcfD2yiTscc2rehoq0B8ZYbrMz53snPWl4qnNAEDa4zlMBFRi1TQieEUAfV+ftaaaHQwD6aWv1i8XZ1EmW77vMQ2nEGOvf7Wh2TOowG56OnfI8xUzeC7/z+3ser8No7i5UhYKtuc8Gr+zHUWm/7/YTanMSLfO6MA7xoduyHLYcwOGYt5ZWA/YfOKgPCgtQKe9EYhzXVJlqRnzDzR3R/bwmavjxL5Rnx/lK1IDrikw2KLqZt5OTvVRn5QD7WHs1fnY0OtKr/9ogEzF+2Q5m5B/h5q6lpKn6WVcg0n6Zu2uQvNivw9x0Wr7YMsDFnwxemg0+UbN5lDtxxocTDxi/NQidqjHp+uAxsPsT827D5IDUkeUqEsuSVu555qqQaSUYyrWSzwLHgBfh5gU+A5MIKIehZo+6IRR1HxODJsDtxgNZEVv7wBz7/citipm8ikGzEqE+/V3d+/2zeFnXoA+9nP3chDTybxAuC3H1hgYObF08lb0k8iomzflLTt740ayWEULE5HW79/QjQbI5i0TXwWInz/GbFLvB+nLHTflB0MW1ssctl5GNb19OEwr6DZ8FHM/n6WNR6EIPvctIq/az+cM48Tjl6IhmHj18Ar8EcP50MHuecpXJyWW/EnTmfqgwlj5O2ZlP8Q0cvKKPVnOjIira86qflNcIZMCxwviSM16NdCKE0A/e5GTgMAI5XkFp6l+P3/Pm81b4YH28LrNQHZ8G+XrrZfVPdMC8LaTkfMDCyCwcAnIfVoinNwJqrANHgosl1V7QFeKtZOV7/YYAJwRC4XspXf+PgnI+VyvWvO6uuGparc7yz37Q7u3hm6UwO/HscMMHy7/HSTOkO54AJlju8gs3i/XscMMHy7/HSTOkO54AJFo+rYJMgT+WACRZPrRmTLo/jgAkWj6uSnAniaWq7w6m2SrOtFtt88Z0NM/m4V8OQOSfyD0Nw3pw+WwhkTkL5OQ21MJw5dw7ncBjqDGjXnb9zeNc7WwGwY/ozp+lpzyZYPK1G3KCHBYtNWSqWLaL+z0u2+eKjU3mtqEqlYmDL6VsheAwUlwElL9q6Vn0ybE61LYL3F/HCKx+2DroYDGwCxDZt/L8H5AvwUutQgr7pmsAVf39vtZDM60kMJHjoZYLFQysmO7JYgzSqWw5D+jZEgJ9VWVaPeicMXTpUBx9szgffsS1Zhs2hVtj5zpvPzl9MVxbNvFDJ1sJs2czh2fKatRHnx8LN4dnimS0MGBzsz46f2ZD0qQYVwP/pbdfnqqv/F5PBU+7eQhhG9DR47H50eaa6OnKW07q/dCEMCK+DdyPqovfLj2LS4OYY0L0OSpXIj16vPIr3e9YD25yNHdgI/F+PM9gMp+fCxQQL8tZlpy7N/aUKoc4j9yor5oQN+zH+803KZKdOzfvAADhxOhll7y2Mjm0eRNXA4mhYuyy6PfcIqlQsBgaJk9Jgw1E+ivWp+hXwQGAxpKTaUKiAL2pULYlm5MfnCLAJj0tDMciSk23qKFs+13jfn2eRQRrFYtFJ6J8Ea7YvlyehxoMlKd9q0C0a2CxnwbIkDByzSh0syP9/DZvwOKgLufqHA+S/EvOXJYKBOH9JIg4ePQ+X+ZIn1ooJFk+slWxo4n4+d7X4PzEa+9kPl85kjmmH46dS8P0vB5VJP+/pOXchAyEEELYO7tCsMvi85oGRTyK4QlFlO8f/pUXYE+XBNmdlSSs8XLmEAtToAWG4v3RBtAoLAm9pEJnoYIFmjVSXAPnbzuPKiNViESToEkdPJuPXpONoHRqIGlXvwaof9oM1RNLek1j38wGUvZzmmM824sffDuPQsYvggxB9vK3o1LaashDng/t03bPF0bOpy1RZ//VH7u6wYE8e2hx8IPjIT79H13cWg88xY1P/B0mDPFCxGBZQS10ovw+ebhKMTb8exuQvflF7cNj4kY0y+Wyzzu0ewrK1e0hoz4MNOZeu3oOPBzZWmoJB8f3mP9H/oxVIJ80hxCXIZFC3jsHWMiQQcxZvx7mLGdA1jcACfDx1I7grx1sdJs3+GZ9+sVnlaSHhZ9B2ff4R5beVAMUHcAgh8HCVEtQ9q4NFcUkKeL4EnEs5eW5Nm2Dx3Lq5ijIW4rI0BuB9PHVq3Av+z46KFwtQ/+cln0ZTsng+bN5+lFp0A48/UhoHjpzD8AnrCBAXwALKh/gVzOej9sAwQJrUKw/+X4ODyhdVM1h8hhqfpeZl1dXuTZDk0u8KDZXKFUHI4+XA/yMxWy0XLugLnukKLHcXGIAXktMR+cEy8FYDh0OC8KAspGtVK4mJM3/Clh3H4OttUeDyoi5a7YdLgw84XLF+H1jDcPgrmXnogwkWD62Ya8mykICt2fSHOg5p+sJfsffAWfyy4ygmzPxZ7cLkDWXdB36LJat3q/+YNTJqGfgkGp1mnd4dvQp80MbOfaco7Gn0HRqH2Ok/YsHSRPBGNT5MY1DMWrC2WrJqN75d+Tt4U5hGcV10nD6TimkLtqi9P5u3HYWTxj0aSThvgeCzkFmj8BlnbOXN4w4hBNIy7Jg462fweWe+PhaVFHmrmbPZi7YhgcZbvr5WBSz10cP/mGDx8ArKTB5PGfPUrIME9cz5NKUBfLwtNA7RqcWWai2DW3uOw3dNu1S9PEjn8Y5F19Q2BL7zgJ4H+0q4NaHS4AE47/nnsQOHQabrQnKG2njH3UF+5r0yLPg808bbmvncY9YcQvyljzhPdqytMiVFtELRyucjZ/b39GfN0wk06fuLA0IIaoWF2g+jk4CzIy/wJYQAC7lGdyHoWeOwUJdGz+zUC/3hZxWW/OlV/YQQKn7mNJHpcsXheJnDaBSPv2UKetVjdt+y878qsoe9mGDxsAoxyfFcDphg8dy6MSnzMA7kGlgk4KNb/WE6kwfuyUAAqA/qh1y8cg0sGrRNdtvFaIc9ZbzpbhsP8iyvbfaL0TRRsSoXsYJcA0tSXLe1O+O699gZH9HTdCYPcpSB717rkRQfsfQ/CZYbLnS7eTrFEeRu2a969U+sgLzxPIi2S3GvT1pwuyivq0JQvKveXS9RUbnWiLlIMO9/58BtqZSg0HFNg0JiRgSFRI8JDI2ZFBQW83FgSPTIwNDYrlWajC/H7+wCG0QPCwyLZf9nXaRWbBjdqlJY7JTAcye+CAqNnhUYGvNe2ZDhBQLDYjqRG1++VlR+V9jAkPERwSHRI0s9Nsa3Uoup+QJDot8PbDTps0ph4592hQmi9DivSo9Pzcd+Zep9XDA4LLpvUFjM56mFM2ZWCpkwJyg0dmJg45jH+Hv16lF+gQ1jRgVS2vye2QWGxTYPDon5JOjciZmphW2zKoWOnx4UFvtKcPC8K6AIbjihDjjCRGEAAArySURBVKU3Nig0Zo48V3RmcMPYaVSGIRUbTCwZfPZE20qhsUuCwiZW4XSrN//Ej8J9HryhSH+gHTcO7K1cUOikCoFh42YFh8Q+oTzoT+VGUwpTWnMCiY/0inJhsaUDQ2PGVQ6bNMVFP/tTHj0DQ6IpTVwK0zBmWuVG4xrzN5cLahBTN7DBuFlcH+wXFDK+Y+VGEycHhUTHlq83vhT7uRzVx/OBjT75LIjqsXyT8UXZn8INoLzfo/f8gcSrwDCq35Do8UHESwo3IrhR7KjKYdEN2Cm/kLEjuL6DQscPDw6NrabqLCx6QFDDmJgg8qO0RgWHxowKDpvQhNP3BHdbwGJA26pLx0yhiZMWr4CuMIS0SOcMqyHiHU55txB6L0MKm2HgfwKO/1kE1kdFSS04LDpKF1gggLNCwzCKNZJWtPb4p+fXhIG6tBTcQXMEXBFMSNHAEGjn5e9Pfqn5qJPZTRhGa02KGUGhMa2Z4U4NNSmNZ6TV4f1Qk8+Kelkty6SUXSAxT3fiHV2THwshiwoHlgc1HB+S7OOrQ5PtNIkwjn/JRWmBoePfE9L4Apr2hy7Fh4bDOZDuP1FaE42SJ0bWqxdlCQqN7imFsQR0GZCjrUKLEBYMgRSbyQsyw7pOgywNwzGnXNjIYmnpto8A4ykIJADznRzG5SRs92jC5zkpRKDLz+awFdR07w5Soj77eRnOkkKIHoZ0toVDflWp4diq7C+kszGEaK6eHbIoleclp9Sq8bvLCV0EaVZK3yGKs5/UtbZO6WwpBRpbNYxGu0vgDa4fU0sYzrEw7FUg0VPY9SIqPEDpy1bn03SD+LdcF3Im8SZIs/h0k059rYA+Q4dluyFRj2jpBmhrDAv+JxzajHRp2e/nbfhrUnSHQGUpxSw4xVcShkNKYwEDpx7xE7l8abcj/13xkUe2J/T6zdDFdsOeCqkjid+3JXTfJ6VGIHEka4ZRWbeIp2FoLdNtTrlg3bii0sBrxLz1O+PC+yUtj/glccXrW3auiJy9bX33s1QhqQKaj17YZxQJdQy1bLFC0x6gSjijWTOkluGQwinSpZRjBeQECTmdWubqupRnAXHR8M2wpTtSn7Dq3o8aUhvI/eHtK3vsTYyL2GTTjV4QMp+hoaMzvy9lhQtSEym4fJUL8y8CiJcBrEmM6z5s+4rwpF2reu1KXBEZDQPfUX6vnfAuUkkC4YaQ65Liw3tl2B17MuBs5gTqC+Hw163pRtK6rkcdXlorQFi9kX+phGhDgGvHNOCay5CGUzrtGcKQaa5PVqE7DEe6U0goP6fUndKQZyGdPYkPWzWhfxUcMvZeej5NfEjmeBqlQ/fzAsig+18/adgMp80miTj2lE6ZJqRMMpyIkLrWPPBsnZaIou6hjtFC05ZQfY0D5AXiJxWJnoRMprpMLuB7vz0pvufuHct7/Erp7HfaU53Cpm3esbzbr7/FvX4CkvI1jAwIGWqVoj2seLzQWaRavQsa9O2ilPiD6njbzpXh3yfF9+hPKS8h/85HrXcVo/Ry9afdztyl0+kNIUAVTi3/pZxJAKhxBTUq+Ela9JkO6ZizZ/WZI+k2zZACaSRARauGTfe/FNr1N4rDawSANMOQK4QulggN3xoSR0lQLa5QJKg6pWxLjD/TDxArBbS5lP+jVCGGYfcWhuEkISNfKcog06Xb9ArQLNCg7/ailhICOoHAgctXRgH9IqRIJ01Yol69VVfyuzwmuZdo3mfJMM4LQ1wgIu+p9PhH+WoULXlRB3ZoTvmIbs0/XTr1xzi53Uu67xOa7C10vToJ56fbV0SuZv9rnaaRHtY0b0PgyvSpgwpA/rrQDe1KeCGthtRPGA7Li1KIDENY5kDK0sQXg8NI6aRHweEz+P0vJwU9sz/dAE3wu/D9/a6746jsczVoQ4LWFxlOvvfrEAOlRv8kdBWY/ghDE5qAcKQdF/R66SeFhR40qRvedL/0k1QjkHZC2GKbYZ/pcNiWbN7c1W7POKdJITUSD+NSQCC4XmwAPd9HCZ61aL7p9JyrvyvMuS1USCE0zQpiyBUmgySFmOEjBKpqTnsjq25tFhhyV+iedT1OkvB8QP4F7cb5r2jc8HZQaOybQWExH5cNKVhKSqET6hwB51IWJ8ZFLmMHGEdIMJQwGYaFosJbk4YPEGXYZHJHGNirWwPaUH7C64LdAv/0DYaRPlMKozer+qBGMb2CwmIHa5qMgdO+yG5xTrL5UsdNKiIfDW4Y83ZQw+iB+c54PSFgDCXpKHHUsn1+cGjsG0EhMf3kmbu+okx9pCHe+G11j0OGLt+EFLrw9V+0/ezx/oYQVaWQpZ2OVAcEVEvPfHc69cOGg2RXyKP8npWzpookp3QkkBD3CQyLfp/y66XDPsaQDtLOchbHMYRTh4S3sDr9fl/d9ZRuFy3pvbDFJ19dIQXJJyCELgXgJYHWgTSOIY08oErIx0GgS9N0i6FByYQhhZeUIN4BulMMofBFdS8/anTkiO1x4QcFhJ8QgsqqCYoKCOktIf8CBUBZw6LpViGpLuhV/RgOQtMCLIaoq2neYbru1YrqtqK3w89JEQTl8yjR1JvK965hcc6nBslLkyJix/JXz6gEcvGPYsztyt9plxtJKDo7IONcefo55W5iXkdwP11QyynBrZH6nLSix3Q4UFsKbY7QYAgh03UplvkUOneMqmiaBtHLy8vLpgLTH00TEyBEvwInvNNSCtrPSk0Lh0ObR5+wb0X/81qK/VmnLbUTBPr4O60Xdn3z1sWkuMgXSXqeFpAHYUgvSOMkhOP1pBVn2uxZ1uMkp8XhBcQYqUnq+okU6Mhg2pyGVpvS/kYKEgGQaAEz6O/juxLCvyN/7IqLXJkhkusIgWiiP0NIWZDcUunAk8Xt+dZyGHYWi9chSuMlw9CyXUfgrufFM2daSKG9TRKVRsLpJSzachLQOjvjeyh+ag7vPZTeS6Q8fqA7dqwO30M0NyVwdjE0DGM/wwf7pRCdBbSFVOZ0Kluy3SkMp+a7yoDxkpFu3Q26BDAOmni3HT1zOtDQxrCnvHgx2T6ZvED5rqT7y04fhwK4DgyiOFE1ivrbyV/9dGHEGoats67ZTioP+uMwjAXgMaIQp+i7lxCgqMC2EkUu0GMvSiMGQjMgcEyX+ghnsnxyx2V+Ipcv7Xbmv4da28T48M9/j4vc6cp36+re5xLjwmeR0E5IjIsYT/PtY6jPutz1PWllxIGdFCcpPuIj/r49PjwucX6UjZ43JcZHzt+4sU/albBxEWuT4iMWslo/NL9P2q648AWJqyJ2uL7v2NjnTNKK8OkUZimHcfnvio/ckBQfOY7cCHLjkuJ6kSBHGfydwyXFRyxNWhExMYnCJCZEjEmifPjbbhpz7VoROY3eRyauiByVlBA5d2dCxGn+5nL7CKRJRFNiHH2Pi6BwPWJ2rgz/fvXqzumuMNxq7oyL+B/F/d3ll9X9yOao1KS47l8nxUcynSMS4yI+I9qPuMKyNiHezc7stysucn/S8u5TyG8Dh6MG4MLO+PA5SXHhE5JW9BhLaY3j8dauuC77mQZOg8NROqtprLh4/vz2Tn6nMq4lfs88dJnfSTQuSYqPmMHp8fcdKyKX0/tSV3j2I/o27Yzv8Xni6vBkfme3J6FHIoWbkkjjO/o+np0qN+WTtKL7kkt8Dh/HYXYkhK/as6nHBY7nCe62gsUTCmzScBMc+I9HNcHyHxcAs/juc8AEi/u8MkP+xzlgguU/LgBm8d3nwP8BAAD//2gxP/AAAAAGSURBVAMA5pr+JXTJUNgAAAAASUVORK5CYII="
+            alt="SSP" style="height:46px;width:auto;display:block;">
+          <div style="line-height:1.3;">
+            <div style="font:700 13px/1.2 system-ui,sans-serif;color:#1e3a8a;">Client - Emisal</div>
+            <div style="font:600 12px/1.3 system-ui,sans-serif;color:var(--mute);">Developed for : EMISAL SOP PROJECT,
+              Egypt</div>
+          </div>
+        </div>
+        <h1>Schoenite → SOP </h1>
+        <div class="legend-bar print-hide">
+          <span class="legend-pill in-pill"><span class="pill-dot in-dot"></span> Light Yellow = User Inputs</span>
+          <span class="legend-pill out-pill"><span class="pill-dot out-dot"></span> White / Clean = Outputs &amp;
+            Derived</span>
+        </div>
+      </div>
+      <div class="print-hide" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a href="../index.html" class="print-btn" style="text-decoration:none;background:var(--surface2);color:var(--ink2);border:1px solid var(--line);">← All Tools</a>
+        <button class="print-btn" onclick="window.print()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 6 2 18 2 18 9" />
+            <path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          Print Sheet
+        </button>
+      </div>
+    </div>
+
+    <!-- ── Print header (visible only when printing) ──── -->
+    <div class="print-header">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+          <img
+            src="data:image/png;base64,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"
+            alt="SSP" style="height:36px;width:auto;display:block;">
+          <div style="line-height:1.25;">
+            <div style="font:700 10.5px/1.2 system-ui,sans-serif;color:#1e3a8a;">Client - Emisal</div>
+            <div style="font:600 9.5px/1.2 system-ui,sans-serif;color:#555;">Developed for : EMISAL SOP PROJECT, Egypt
+            </div>
+          </div>
+        </div>
+        <h2>Schoenite → SOP Production</h2>
+      </div>
+      <div class="ph-meta">
+        <span id="printDate"></span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- ── LEFT COLUMN: INPUT PARAMETERS ──────────────────────── -->
+      <section>
+        <div class="section-header in-hdr print-hide">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
+              <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
+            </svg>
+            <span>Input Parameters</span>
+          </div>
+          <span class="sec-badge">Editable (Yellow)</span>
+        </div>
+
+        <!-- 1. Batch Target & Feeds -->
+        <div class="card">
+          <div class="card-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 01-8 0" />
+            </svg>
+            Batch Target &amp; Feed
+            <span class="card-badge in-badge print-hide">Input</span>
+          </div>
+
+          <div id="wrapper_batch">
+            <label for="in_batch">Total wet batch weight</label>
+            <div class="batch-row" id="row_batch">
+              <input id="in_batch" type="number" inputmode="decimal" min="0" step="any" value="15">
+              <select id="batch_unit" aria-label="batch unit">
+                <option value="ton" selected>tons</option>
+                <option value="kg">kg</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top:10px; display:flex; align-items:center; gap:8px;">
+            <input id="chk_manualMode" type="checkbox" style="width:16px; height:16px; cursor:pointer;">
+            <label for="chk_manualMode"
+              style="cursor:pointer; margin-bottom:0; font-weight:600; font-size:12px; color:var(--ink);">
+              Manual Raw Mode (specify raw schoenite directly)
+            </label>
+          </div>
+
+          <div class="param-row" id="row_rawSchoenite" style="display:none; margin-top:10px;">
+            <div>
+              <label for="in_rawSchoenite">Raw Schoenite quantity</label>
+              <input id="in_rawSchoenite" type="number" step="any" value="6024.6">
+            </div>
+            <div>
+              <label for="raw_unit">Feed Unit</label>
+              <select id="raw_unit">
+                <option value="kg" selected>kg</option>
+                <option value="ton">tons</option>
+                <option value="gm">gm</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="derived-display" style="margin-top:9px;">
+            <div class="dd-label" id="mode_note">Batch mode: Raw schoenite auto-computed to meet 15 ton batch.</div>
+          </div>
+        </div>
+
+        <!-- 2. Lab Analysis -->
+        <div class="card">
+          <div class="card-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 3H5a2 2 0 00-2 2v4" />
+              <path d="M15 3h4a2 2 0 012 2v4" />
+              <path d="M2 14h20" />
+              <path d="M5 21h14a2 2 0 002-2V9H3v10a2 2 0 002 2z" />
+            </svg>
+            Lab Analysis %
+            <span class="card-badge in-badge print-hide">Input</span>
+          </div>
+
+          <table class="lab-table">
+            <thead>
+              <tr>
+                <th>Ions</th>
+                <th style="width:125px">Value (%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Calcium (Ca)</td>
+                <td><input id="in_Ca" type="number" step="any" value="0"></td>
+              </tr>
+              <tr>
+                <td>Magnesium (Mg)</td>
+                <td><input id="in_Mg" type="number" step="any" value="5.81"></td>
+              </tr>
+              <tr>
+                <td>Sulphate (SO₄)</td>
+                <td><input id="in_SO4" type="number" step="any" value="57"></td>
+              </tr>
+              <tr>
+                <td>Chloride (Cl)</td>
+                <td><input id="in_Cl" type="number" step="any" value="0.7"></td>
+              </tr>
+              <tr>
+                <td>Sodium (Na)</td>
+                <td><input id="in_Na" type="number" step="any" value="0"></td>
+              </tr>
+              <tr>
+                <td>Potassium (K)</td>
+                <td><input id="in_K" type="number" step="any" value="17.8"></td>
+              </tr>
+              <tr>
+                <td>Carbonate (CO₃)</td>
+                <td><input id="in_CO3" type="number" step="any" value="0"></td>
+              </tr>
+              <tr>
+                <td>Bromine (Br)</td>
+                <td><input id="in_Br" type="number" step="any" value="0"></td>
+              </tr>
+              <tr>
+                <td>Bicarbonate (HCO₃)</td>
+                <td><input id="in_HCO3" type="number" step="any" value="0"></td>
+              </tr>
+              <tr>
+                <td>Others (unaccounted)</td>
+                <td><input id="in_others" type="number" step="any" value="0"></td>
+              </tr>
+              <tr class="ro-total">
+                <td>Total Dry Ions (TS)</td>
+                <td id="val_TS" style="font-weight:700">81.31 %</td>
+              </tr>
+              <tr class="ro-total" style="border-top:1px solid var(--line);">
+                <td>Moisture (auto-balanced = 100 − Total Dry Ions)</td>
+                <td><input id="in_moist" type="number" step="any" value="18.69" readonly
+                    title="Auto-balanced: 100 − Total Dry Ions (TS)"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 3. Process Parameters -->
+        <div class="card">
+          <div class="card-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.07 4.93l-1.41 1.41M6.34 17.66l-1.41 1.41M2 12h2M20 12h2M17.66 17.66l1.41 1.41M4.93 4.93l1.41 1.41M12 2v2M12 20v2" />
+            </svg>
+            Process Parameters
+            <span class="card-badge in-badge print-hide">Input</span>
+          </div>
+
+          <div class="params-2" style="margin-bottom:10px; align-items:end;">
+            <div>
+              <label for="in_targetTS">Target Batch TS (%)</label>
+              <input id="in_targetTS" type="number" step="any" value="45">
+            </div>
+            <div class="derived-display">
+              <div class="dd-label">Target moisture (= 100 − TS)</div>
+              <div class="dd-val" id="targetMoistDisplay">55.0 %</div>
+            </div>
+          </div>
+
+          <div class="params-2" style="margin-bottom:8px">
+            <div>
+              <label for="sol">KCl per 100 g water</label>
+              <input id="sol" type="number" step="any" value="37" readonly>
+            </div>
+            <div>
+              <label for="temp">Reaction Temperature</label>
+              <input id="temp" type="text" value="35 – 38 °C" readonly>
+            </div>
+          </div>
+
+          <div class="params-2" style="margin-bottom:8px">
+            <div>
+              <label for="in_rxnEff">Reaction Efficiency</label>
+              <input id="in_rxnEff" type="number" step="any" value="0.88">
+            </div>
+            <div>
+              <label for="in_convEff">Conversion Efficiency</label>
+              <input id="in_convEff" type="number" step="any" value="0.65">
+            </div>
+          </div>
+
+          <div class="params-2">
+            <div>
+              <label for="in_purityKCl">KCl Purity</label>
+              <input id="in_purityKCl" type="number" step="any" value="0.975">
+            </div>
+            <div>
+              <label for="in_sopPurity">SOP Purity (%)</label>
+              <input id="in_sopPurity" type="number" step="any" value="96">
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ── RIGHT COLUMN: OUTPUTS ─────────────────────── -->
+      <section>
+        <div class="section-header out-hdr print-hide">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+            <span>Batch Calculation Output</span>
+          </div>
+          <span class="sec-badge out">Results Sheet</span>
+        </div>
+
+        <div id="out">
+          <!-- Output Card rendered dynamically -->
+        </div>
+
+        <!-- Collapsible Details: Ion Accounting & Balance Audit -->
+        <details class="salts print-hide" style="display:none;margin-top:14px;">
+          <summary
+            style="font-weight:600;font-size:13px;color:var(--accent);cursor:pointer;padding:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-s);">
+            Ion Accounting &amp; Balance Audit Details
+          </summary>
+          <div class="card" style="margin-top:8px;" id="auditContainer">
+            <!-- Audit cards rendered dynamically -->
+          </div>
+        </details>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    /* ═══════════════════════════════════════════════════════════
+       Molecular Weights (Exact Excel Reference)
+    ═══════════════════════════════════════════════════════════ */
+    const MW = {
+      SO4: 96.06, CO3: 60.01, HCO3: 61.02, Ca: 40.08, Na: 22.99, Mg: 24.31,
+      K: 39.10, Cl: 35.45, Br: 79.90,
+      CaCO3: 100.09, MgCO3: 84.31, CaSO4: 136.14, Ca_HCO3_2: 162.12,
+      Na2CO3: 106.00, K2SO4: 174.26, Na2SO4: 142.04, MgSO4: 120.37,
+      KCl: 74.55, NaCl: 58.44, MgCl2: 95.21, MgBr2: 184.12,
+      Mg_HCO3_2: 146.34, K2CO3: 138.20
+    };
+
+    const $ = id => document.getElementById(id);
+
+    function parseNum(id, def = 0) {
+      const el = $(id);
+      if (!el) return def;
+      const v = parseFloat(el.value);
+      return isNaN(v) ? def : v;
+    }
+
+    const fmtN = (v, dp = 1) => isFinite(v) ? v.toLocaleString('en-IN', { maximumFractionDigits: dp }) : '–';
+    const fmtT = (v, dp = 3) => isFinite(v) ? (v / 1000).toLocaleString('en-IN', { maximumFractionDigits: dp }) : '–';
+    const mass = (v, u = 'kg') => {
+      if (u === 'gm') return `${fmtN(v, 2)} gm`;
+      if (u === 'ton') return `${fmtN(v, 3)} t <span class="u">(${fmtN(v * 1000, 1)} kg)</span>`;
+      return `${fmtN(v)} kg <span class="u">(${fmtT(v)} t)</span>`;
+    };
+    const pct = (v, dp = 2) => isFinite(v) ? v.toFixed(dp) + '%' : '–';
+    const pill = (ok, lbl) => `<span class="pill ${ok ? 'ok' : 'bad'}">${lbl}</span>`;
+
+    function gauge(value, minV, maxV, okMin, okMax) {
+      const pf = v => Math.min(100, Math.max(0, (v - minV) / (maxV - minV) * 100));
+      const vp = pf(value);
+      const inRange = value >= okMin && value <= okMax;
+      const col = inRange ? 'var(--ok)' : 'var(--bad)';
+      const bL = pf(okMin), bW = pf(okMax) - bL;
+      return `
+        <div class="gauge-wrap">
+          <div class="gauge-track" style="background:linear-gradient(to right,
+            var(--surface2) ${bL}%,
+            color-mix(in srgb,${col} 18%,var(--surface2)) ${bL}%,
+            color-mix(in srgb,${col} 18%,var(--surface2)) ${bL + bW}%,
+            var(--surface2) ${bL + bW}%)">
+            <div class="gauge-fill" style="width:${vp}%;background:${col}"></div>
+          </div>
+          <div class="gauge-labels">
+            <span>${minV}%</span>
+            <span style="color:${col};font-weight:600">${value.toFixed(1)}%</span>
+            <span>${maxV}%</span>
+          </div>
+        </div>`;
+    }
+
+    let currentRawUnit = 'kg';
+    let currentBatchUnit = 'ton';
+
+    /* ═══════════════════════════════════════════════════════════
+       Hypothetical Salt Formation & Solver
+    ═══════════════════════════════════════════════════════════ */
+    function calculateExcelModel() {
+      const Ca = parseNum('in_Ca', 0);
+      const Mg = parseNum('in_Mg', 0);
+      const SO4 = parseNum('in_SO4', 0);
+      const Cl = parseNum('in_Cl', 0);
+      const Na = parseNum('in_Na', 0);
+      const K = parseNum('in_K', 0);
+      const CO3 = parseNum('in_CO3', 0);
+      const Br = parseNum('in_Br', 0);
+      const HCO3 = parseNum('in_HCO3', 0);
+      const others = parseNum('in_others', 0);
+
+      const rawRxnEff = parseNum('in_rxnEff', 0.88);
+      const rxnEff = rawRxnEff > 0 ? rawRxnEff : 0.88;
+      const rawPurityKCl = parseNum('in_purityKCl', 0.975);
+      const purityKCl = rawPurityKCl > 0 ? rawPurityKCl : 0.975;
+      const convEff = parseNum('in_convEff', 0.65);
+      const sopPurityPct = parseNum('in_sopPurity', 96);
+      const sopPurity = sopPurityPct > 0 ? (sopPurityPct / 100) : 0.96;
+      const rawTargetTS = parseNum('in_targetTS', 45);
+      const targetTS = rawTargetTS > 0 ? rawTargetTS : 45;
+      if ($('targetMoistDisplay')) $('targetMoistDisplay').textContent = Math.max(0, 100 - targetTS).toFixed(1) + ' %';
+
+      const rem = { Ca, Mg, SO4, Cl, Na, K, CO3, Br, HCO3 };
+      const TS = Ca + Mg + SO4 + Cl + Na + K + CO3 + Br + HCO3 + others;
+      if ($('val_TS')) $('val_TS').textContent = TS.toFixed(2) + ' %';
+
+      // Salt results
+      const saltResults = {
+        MgSO4: 0, K2SO4: 0, KCl: 0, MgCl2: 0, NaCl: 0, CaSO4: 0, Na2SO4: 0, CaCO3: 0
+      };
+
+      const usage = {
+        K: { KCl: 0, K2SO4: 0 },
+        Na: { NaCl: 0, Na2SO4: 0 },
+        Mg: { MgSO4: 0, MgCl2: 0 },
+        Cl: { KCl: 0, MgCl2: 0, NaCl: 0 },
+        SO4: { MgSO4: 0, K2SO4: 0, CaSO4: 0, Na2SO4: 0 },
+        Ca: { CaSO4: 0, CaCO3: 0 },
+        CO3: { CaCO3: 0 }
+      };
+
+      // 1. First make MgSO4
+      if (rem.Mg > 0 && rem.SO4 > 0) {
+        const s_MgSO4 = Math.min((rem.Mg / MW.Mg) * MW.MgSO4, (rem.SO4 / MW.SO4) * MW.MgSO4);
+        const mg_used = s_MgSO4 * (MW.Mg / MW.MgSO4);
+        const so4_used = s_MgSO4 * (MW.SO4 / MW.MgSO4);
+        rem.Mg -= mg_used;
+        rem.SO4 -= so4_used;
+        saltResults.MgSO4 = s_MgSO4;
+        usage.Mg.MgSO4 = mg_used;
+        usage.SO4.MgSO4 = so4_used;
+      }
+
+      // 2. Remaining SO4 to K2SO4
+      if (rem.K > 0 && rem.SO4 > 0) {
+        const s_K2SO4 = Math.min((rem.K / (2 * MW.K)) * MW.K2SO4, (rem.SO4 / MW.SO4) * MW.K2SO4);
+        const k_used = s_K2SO4 * (2 * MW.K / MW.K2SO4);
+        const so4_used = s_K2SO4 * (MW.SO4 / MW.K2SO4);
+        rem.K -= k_used;
+        rem.SO4 -= so4_used;
+        saltResults.K2SO4 = s_K2SO4;
+        usage.K.K2SO4 = k_used;
+        usage.SO4.K2SO4 = so4_used;
+      }
+
+      // 3. Then KCl if any K is left
+      if (rem.K > 0 && rem.Cl > 0) {
+        const s_KCl = Math.min((rem.K / MW.K) * MW.KCl, (rem.Cl / MW.Cl) * MW.KCl);
+        const k_used = s_KCl * (MW.K / MW.KCl);
+        const cl_used = s_KCl * (MW.Cl / MW.KCl);
+        rem.K -= k_used;
+        rem.Cl -= cl_used;
+        saltResults.KCl = s_KCl;
+        usage.K.KCl = k_used;
+        usage.Cl.KCl = cl_used;
+      }
+
+      // 4. MgCl2 if any Mg is left
+      if (rem.Mg > 0 && rem.Cl > 0) {
+        const s_MgCl2 = Math.min((rem.Mg / MW.Mg) * MW.MgCl2, (rem.Cl / (2 * MW.Cl)) * MW.MgCl2);
+        const mg_used = s_MgCl2 * (MW.Mg / MW.MgCl2);
+        const cl_used = s_MgCl2 * (2 * MW.Cl / MW.MgCl2);
+        rem.Mg -= mg_used;
+        rem.Cl -= cl_used;
+        saltResults.MgCl2 = s_MgCl2;
+        usage.Mg.MgCl2 = mg_used;
+        usage.Cl.MgCl2 = cl_used;
+      }
+
+      // 5. Last: NaCl last if any Cl is left
+      if (rem.Na > 0 && rem.Cl > 0) {
+        const s_NaCl = Math.min((rem.Na / MW.Na) * MW.NaCl, (rem.Cl / MW.Cl) * MW.NaCl);
+        const na_used = s_NaCl * (MW.Na / MW.NaCl);
+        const cl_used = s_NaCl * (MW.Cl / MW.NaCl);
+        rem.Na -= na_used;
+        rem.Cl -= cl_used;
+        saltResults.NaCl = s_NaCl;
+        usage.Na.NaCl = na_used;
+        usage.Cl.NaCl = cl_used;
+      }
+
+      // Secondary / trace ions
+      if (rem.Ca > 0 && rem.SO4 > 0) {
+        const s_CaSO4 = Math.min((rem.Ca / MW.Ca) * MW.CaSO4, (rem.SO4 / MW.SO4) * MW.CaSO4);
+        rem.Ca -= s_CaSO4 * (MW.Ca / MW.CaSO4);
+        rem.SO4 -= s_CaSO4 * (MW.SO4 / MW.CaSO4);
+        saltResults.CaSO4 = s_CaSO4;
+        usage.Ca.CaSO4 = s_CaSO4 * (MW.Ca / MW.CaSO4);
+        usage.SO4.CaSO4 = s_CaSO4 * (MW.SO4 / MW.CaSO4);
+      }
+      if (rem.Na > 0 && rem.SO4 > 0) {
+        const s_Na2SO4 = Math.min((rem.Na / (2 * MW.Na)) * MW.Na2SO4, (rem.SO4 / MW.SO4) * MW.Na2SO4);
+        rem.Na -= s_Na2SO4 * (2 * MW.Na / MW.Na2SO4);
+        rem.SO4 -= s_Na2SO4 * (MW.SO4 / MW.Na2SO4);
+        saltResults.Na2SO4 = s_Na2SO4;
+        usage.Na.Na2SO4 = s_Na2SO4 * (2 * MW.Na / MW.Na2SO4);
+        usage.SO4.Na2SO4 = s_Na2SO4 * (MW.SO4 / MW.Na2SO4);
+      }
+      if (rem.Ca > 0 && rem.CO3 > 0) {
+        const s_CaCO3 = Math.min((rem.Ca / MW.Ca) * MW.CaCO3, (rem.CO3 / MW.CO3) * MW.CaCO3);
+        rem.Ca -= s_CaCO3 * (MW.Ca / MW.CaCO3);
+        rem.CO3 -= s_CaCO3 * (MW.CO3 / MW.CaCO3);
+        saltResults.CaCO3 = s_CaCO3;
+        usage.Ca.CaCO3 = s_CaCO3 * (MW.Ca / MW.CaCO3);
+        usage.CO3.CaCO3 = s_CaCO3 * (MW.CO3 / MW.CaCO3);
+      }
+
+      const totalSolid = Object.values(saltResults).reduce((sum, v) => sum + v, 0);
+      if ($('val_TotalSolid')) $('val_TotalSolid').textContent = totalSolid.toFixed(2) + ' %';
+
+      // Moisture = 100 - Total Dry Ions (TS)
+      const moist = Math.max(0, 100 - TS);
+      if ($('in_moist')) $('in_moist').value = moist.toFixed(2);
+
+      // Step 1: Batch Sizing vs Manual Mode
+      const isManual = $('chk_manualMode') && $('chk_manualMode').checked;
+      const rowRaw = $('row_rawSchoenite');
+      if (rowRaw) rowRaw.style.display = isManual ? 'grid' : 'none';
+      const wrapBatch = $('wrapper_batch');
+      if (wrapBatch) wrapBatch.style.opacity = isManual ? '0.45' : '1';
+
+      let rawQty;
+      let unitText;
+      let batchKg;
+
+      if (!isManual) {
+        const batchVal = parseNum('in_batch', 15);
+        batchKg = batchVal * ($('batch_unit').value === 'ton' ? 1000 : 1);
+        const sch1 = (saltResults.K2SO4 + saltResults.MgSO4) / 100 * 402 / (MW.K2SO4 + MW.MgSO4);
+        const kcl1 = sch1 * (149 / 403) / (purityKCl * rxnEff);
+        const net1 = Math.max(0, kcl1 - saltResults.KCl / 100);
+        const charge1 = 1 + net1 + net1 * 100 / 37;
+        const solids1 = (totalSolid / 100) + net1;
+        const rawTS1 = charge1 > 0 ? (100 * solids1 / charge1) : 0;
+        const extra1 = rawTS1 > targetTS ? Math.max(0, (solids1 / (targetTS / 100)) - charge1) : 0;
+        const total1 = charge1 + extra1;
+        rawQty = total1 > 0 ? (batchKg / total1) : 0;
+        unitText = 'kg';
+
+        if ($('raw_unit')) $('raw_unit').value = 'kg';
+        currentRawUnit = 'kg';
+        if ($('in_rawSchoenite')) {
+          $('in_rawSchoenite').value = rawQty.toFixed(1);
+          $('in_rawSchoenite').readOnly = true;
+        }
+        if ($('mode_note')) $('mode_note').textContent = `Batch mode: Raw schoenite auto-computed to meet ${batchVal} ${$('batch_unit').value} batch target.`;
+      } else {
+        rawQty = parseNum('in_rawSchoenite', 90);
+        unitText = $('raw_unit') ? $('raw_unit').value : 'kg';
+        batchKg = rawQty;
+
+        if ($('in_rawSchoenite')) $('in_rawSchoenite').readOnly = false;
+        if ($('mode_note')) $('mode_note').textContent = `Manual mode: Calculations driven directly by typed raw schoenite quantity (${rawQty} ${unitText}).`;
+      }
+
+      // Calculations
+      const K2SO4_pct = saltResults['K2SO4'] || 0;
+      const MgSO4_pct = saltResults['MgSO4'] || 0;
+      const KCl_avail_pct = saltResults['KCl'] || 0;
+
+      const K2SO4_qty = rawQty * (K2SO4_pct / 100);
+      const MgSO4_qty = rawQty * (MgSO4_pct / 100);
+      const KCl_avail_qty = rawQty * (KCl_avail_pct / 100);
+
+      const actualSchoenite = (K2SO4_qty + MgSO4_qty) * (402.0 / (MW.K2SO4 + MW.MgSO4));
+      const totalKCl = (actualSchoenite * (149.0 / 403.0)) / (purityKCl * rxnEff);
+      const netKCl = Math.max(0, totalKCl - KCl_avail_qty);
+      const waterKCl = netKCl * (100.0 / 37.0);
+      const k2so4Formed = actualSchoenite * (348.0 / 402.0) * convEff;
+      const eqvSOP = k2so4Formed / sopPurity;
+
+      const waterRaw = rawQty * moist / 100;
+      const totalWater = waterRaw + waterKCl;
+      const currentTotalCharge = rawQty + netKCl + waterKCl;
+      const totalSolidsMass = (rawQty * totalSolid / 100) + netKCl;
+
+      let extraWater = 0;
+      const rawTS = currentTotalCharge > 0 ? (100 * totalSolidsMass / currentTotalCharge) : 0;
+      if (rawTS > targetTS) {
+        extraWater = Math.max(0, (totalSolidsMass / (targetTS / 100)) - currentTotalCharge);
+      }
+      const finalTS = (currentTotalCharge + extraWater) > 0 ? (100 * totalSolidsMass / (currentTotalCharge + extraWater)) : 0;
+      const finalMoist = 100 - finalTS;
+      const totalBatchWeight = currentTotalCharge + extraWater;
+
+      const tsMin = Math.max(0, targetTS - 2);
+      const tsMax = targetTS;
+      const tsOk = finalTS >= tsMin && finalTS <= (tsMax + 0.1);
+      const moistMin = 100 - tsMax;
+      const moistMax = 100 - tsMin;
+      const moistOk = finalMoist >= (moistMin - 0.1) && finalMoist <= (moistMax + 0.1);
+
+      const parts = [
+        { label: 'Raw Schoenite', val: rawQty, col: 'var(--accent)' },
+        { label: 'Net KCl', val: netKCl, col: 'var(--c)' },
+        { label: 'Water for KCl', val: waterKCl, col: 'var(--w)' }
+      ];
+      if (extraWater > 0) parts.push({ label: 'Extra Dilution Water', val: extraWater, col: 'var(--e)' });
+
+      // Order of Formation Salts Table
+      const orderList = [
+        [1, 'MgSO₄', saltResults.MgSO4],
+        [2, 'K₂SO₄', saltResults.K2SO4],
+        [3, 'KCl', saltResults.KCl],
+        [4, 'MgCl₂', saltResults.MgCl2],
+        [5, 'NaCl', saltResults.NaCl]
+      ];
+      if (saltResults.CaSO4 > 0) orderList.push([6, 'CaSO₄', saltResults.CaSO4]);
+      if (saltResults.Na2SO4 > 0) orderList.push([7, 'Na₂SO₄', saltResults.Na2SO4]);
+      if (saltResults.CaCO3 > 0) orderList.push([8, 'CaCO₃', saltResults.CaCO3]);
+
+      // Render Output Card
+      const headerBatchLabel = unitText === 'gm'
+        ? `${fmtN(totalBatchWeight, 2)} gm batch`
+        : unitText === 'ton'
+          ? `${fmtN(totalBatchWeight, 3)} t &nbsp;(${fmtN(totalBatchWeight * 1000, 1)} kg) batch`
+          : `${fmtN(totalBatchWeight)} kg &nbsp;(${fmtT(totalBatchWeight, 1)} t) batch`;
+      const o = $('out');
+      o.innerHTML = `
+        <div class="card">
+          <div class="card-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+            Output — ${headerBatchLabel}
+            <span class="card-badge out-badge print-hide">Output</span>
+          </div>
+
+          <!-- Salts Breakdown Details -->
+          <details class="salts" open style="margin-top:0;margin-bottom:12px;">
+            <summary>Hypothetical Salts &amp; Order of Formation</summary>
+            <table class="salt-tbl">
+              <thead>
+                <tr>
+                  <th style="width:35px">Order</th>
+                  <th>Hypothetical Salt</th>
+                  <th>%</th>
+                  <th>Quantity (${unitText})</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${orderList.map(r => `
+                  <tr>
+                    <td>${r[0]}</td>
+                    <td><strong>${r[1]}</strong></td>
+                    <td>${r[2] > 0 ? r[2].toFixed(4) : '0.0000'}%</td>
+                    <td>${r[2] > 0 ? fmtN(rawQty * r[2] / 100) : '0'}</td>
+                  </tr>
+                `).join('')}
+                <tr style="border-top:2px solid var(--line);font-weight:700;">
+                  <td colspan="2">Total Solids of Salts</td>
+                  <td>${totalSolid.toFixed(4)}%</td>
+                  <td>${fmtN(rawQty * totalSolid / 100)}</td>
+                </tr>
+                <tr>
+                  <td></td>
+                  <td><strong>Moisture</strong></td>
+                  <td>${moist.toFixed(4)}%</td>
+                  <td>${fmtN(waterRaw)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </details>
+
+          <div class="divider"></div>
+
+          <!-- Masses to Charge -->
+          <table class="out-table">
+            <tbody>
+              <tr class="sh"><td colspan="2" style="padding-top:2px;">Masses to Charge</td></tr>
+              <tr class="hl"><td>Quantity of Raw Schoenite</td><td>${mass(rawQty, unitText)}</td></tr>
+              <tr><td>Actual Schoenite &nbsp;<span class="u"></span></td><td>${mass(actualSchoenite, unitText)}</td></tr>
+              <tr class="hl"><td>KCl from outside to be added &nbsp;<span class="u">(${(purityKCl * 100).toFixed(1)}% purity)</span></td><td>${mass(netKCl, unitText)}</td></tr>
+              <tr><td>Water required for KCl solution</td><td>${mass(waterKCl, unitText)}</td></tr>
+              <tr><td>Excess water required to make conc. in reactor ${targetTS}%TS (w/w)</td><td>${mass(extraWater, unitText)}</td></tr>
+
+              <tr class="sh"><td colspan="2">Mass Balance &amp; Batch TS Check</td></tr>
+              <tr class="hl"><td><strong>Total reactor charge weight</strong></td><td>${mass(totalBatchWeight, unitText)}</td></tr>
+              <tr><td>Final TS %</td><td><strong>${finalTS.toFixed(2)} %</strong></td></tr>
+              <tr><td>Final Moisture %</td><td>${finalMoist.toFixed(2)} %</td></tr>
+              <tr class="hl">
+                <td>Reactor TS within target (${tsMin}–${tsMax}%)?</td>
+                <td>${pill(tsOk, tsOk ? `YES (${finalTS.toFixed(2)}% TS)` : `OUT OF RANGE (${finalTS.toFixed(2)}%)`)}</td>
+              </tr>
+
+              <tr class="sh"><td colspan="2">Expected SOP</td></tr>
+              <tr><td>K₂SO₄ formed (full dry)</td><td>${mass(k2so4Formed, unitText)}</td></tr>
+              <tr class="hl" style="background:#eaf7ee;">
+                <td><strong style="color:var(--ok);">Equivalent SOP (at ${sopPurityPct.toFixed(1)}% purity)</strong></td>
+                <td><strong style="color:var(--ok);font-size:15px;">${mass(eqvSOP, unitText)}</strong></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Screen Only Visual Checks -->
+          <div class="print-hide">
+            <div class="divider"></div>
+
+            <!-- Composition Bar -->
+            <div class="comp-bar" role="img" aria-label="Batch composition">
+              ${parts.map(p => `<div style="flex:${p.val};background:${p.col}" title="${p.label}: ${fmtN(p.val, unitText === 'kg' ? 1 : 2)} ${unitText}"></div>`).join('')}
+            </div>
+            <div class="legend">
+              ${parts.map(p => `<div class="legend-item"><span class="swatch" style="background:${p.col}"></span>${p.label}&nbsp;<strong>${(p.val / totalBatchWeight * 100).toFixed(1)}%</strong></div>`).join('')}
+            </div>
+
+            <!-- KPI Chips -->
+            <div class="kpis">
+              <div class="kpi">
+                <div class="kpi-val">${fmtN(rawQty)} ${unitText}</div>
+                <div class="kpi-label">Raw Schoenite</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-val">${fmtN(netKCl)} ${unitText}</div>
+                <div class="kpi-label">Net KCl Required</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-val" style="color:var(--ok)">${fmtN(eqvSOP)} ${unitText}</div>
+                <div class="kpi-label">Eqv. SOP (${sopPurityPct.toFixed(0)}%)</div>
+              </div>
+            </div>
+
+            <!-- Quality Checks Table with Gauges -->
+            <table class="out-table qc-table">
+              <tbody>
+                <tr class="sh"><td colspan="2">Quality &amp; Concentration Checks</td></tr>
+                <tr>
+                  <td>Reactor TS % &nbsp;${pill(tsOk, tsOk ? `Within ${tsMin}–${tsMax}%` : 'Out of range')}</td>
+                  <td>${gauge(finalTS, 35, 55, tsMin, tsMax)}</td>
+                </tr>
+                <tr>
+                  <td>Reactor Moisture % &nbsp;${pill(moistOk, moistOk ? `Within ${moistMin}–${moistMax}%` : 'Out of range')}</td>
+                  <td>${gauge(finalMoist, 45, 65, moistMin, moistMax)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+
+      // Render Audit Details Card
+      const totalKUsed = (usage.K.KCl || 0) + (usage.K.K2SO4 || 0);
+      const diffK = K - totalKUsed;
+      const totalMgUsed = (usage.Mg.MgSO4 || 0) + (usage.Mg.MgCl2 || 0);
+      const diffMg = Mg - totalMgUsed;
+      const totalSO4Used = (usage.SO4.MgSO4 || 0) + (usage.SO4.K2SO4 || 0) + (usage.SO4.CaSO4 || 0) + (usage.SO4.Na2SO4 || 0);
+      const diffSO4 = SO4 - totalSO4Used;
+      const totalClUsed = (usage.Cl.NaCl || 0) + (usage.Cl.KCl || 0) + (usage.Cl.MgCl2 || 0);
+      const diffCl = Cl - totalClUsed;
+
+      $('auditContainer').innerHTML = `
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:12px;font-size:12px;">
+          <div style="background:var(--surface2);padding:8px 10px;border-radius:6px;border:1px solid var(--line);">
+            <div style="font-weight:700;color:var(--accent);margin-bottom:4px;">Potassium (K) Balance</div>
+            <div>Available: <strong>${K}%</strong></div>
+            <div>Used in K₂SO₄: ${(usage.K.K2SO4 || 0).toFixed(4)}%</div>
+            <div>Used in KCl: ${(usage.K.KCl || 0).toFixed(4)}%</div>
+            <div style="border-top:1px solid var(--line);margin-top:4px;padding-top:2px;">Diff: <strong>${diffK.toFixed(4)}%</strong></div>
+          </div>
+          <div style="background:var(--surface2);padding:8px 10px;border-radius:6px;border:1px solid var(--line);">
+            <div style="font-weight:700;color:var(--accent);margin-bottom:4px;">Magnesium (Mg) Balance</div>
+            <div>Available: <strong>${Mg}%</strong></div>
+            <div>Used in MgSO₄: ${(usage.Mg.MgSO4 || 0).toFixed(4)}%</div>
+            <div>Used in MgCl₂: ${(usage.Mg.MgCl2 || 0).toFixed(4)}%</div>
+            <div style="border-top:1px solid var(--line);margin-top:4px;padding-top:2px;">Diff: <strong>${diffMg.toFixed(4)}%</strong></div>
+          </div>
+          <div style="background:var(--surface2);padding:8px 10px;border-radius:6px;border:1px solid var(--line);">
+            <div style="font-weight:700;color:var(--accent);margin-bottom:4px;">Sulphate (SO₄) Balance</div>
+            <div>Available: <strong>${SO4}%</strong></div>
+            <div>Used in MgSO₄: ${(usage.SO4.MgSO4 || 0).toFixed(4)}%</div>
+            <div>Used in K₂SO₄: ${(usage.SO4.K2SO4 || 0).toFixed(4)}%</div>
+            <div style="border-top:1px solid var(--line);margin-top:4px;padding-top:2px;">Diff: <strong>${diffSO4.toFixed(4)}%</strong></div>
+          </div>
+          <div style="background:var(--surface2);padding:8px 10px;border-radius:6px;border:1px solid var(--line);">
+            <div style="font-weight:700;color:var(--accent);margin-bottom:4px;">Chloride (Cl) Balance</div>
+            <div>Available: <strong>${Cl}%</strong></div>
+            <div>Used in KCl: ${(usage.Cl.KCl || 0).toFixed(4)}%</div>
+            <div>Used in MgCl₂: ${(usage.Cl.MgCl2 || 0).toFixed(4)}%</div>
+            <div style="border-top:1px solid var(--line);margin-top:4px;padding-top:2px;">Diff: <strong>${diffCl.toFixed(4)}%</strong></div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Unit conversion handling for manual mode and batch mode
+    $('raw_unit').addEventListener('change', function () {
+      const newUnit = this.value;
+      const isManual = $('chk_manualMode') && $('chk_manualMode').checked;
+      if (isManual) {
+        const val = parseNum('in_rawSchoenite', 0);
+        if (val > 0 && currentRawUnit !== newUnit) {
+          const inKg = currentRawUnit === 'ton' ? val * 1000 : (currentRawUnit === 'gm' ? val / 1000 : val);
+          const converted = newUnit === 'ton' ? inKg / 1000 : (newUnit === 'gm' ? inKg * 1000 : inKg);
+          $('in_rawSchoenite').value = +converted.toFixed(4);
+        }
+      }
+      currentRawUnit = newUnit;
+      calculateExcelModel();
+    });
+
+    $('batch_unit').addEventListener('change', function () {
+      const newUnit = this.value;
+      const val = parseNum('in_batch', 0);
+      if (val > 0 && currentBatchUnit !== newUnit) {
+        const converted = newUnit === 'ton' ? val / 1000 : val * 1000;
+        $('in_batch').value = +converted.toFixed(3);
+      }
+      currentBatchUnit = newUnit;
+      calculateExcelModel();
+    });
+
+    $('chk_manualMode').addEventListener('change', calculateExcelModel);
+
+    // Enter key navigation down table
+    document.querySelectorAll('.lab-table input').forEach((inp, idx, all) => {
+      inp.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const next = all[idx + 1];
+          if (next) next.focus();
+        }
+      });
+    });
+
+    // Attach reactive input listeners
+    document.querySelectorAll('input, select').forEach(el => {
+      if (el.id === 'raw_unit' || el.id === 'batch_unit' || el.id === 'chk_manualMode') return;
+      el.addEventListener('input', calculateExcelModel);
+      el.addEventListener('change', calculateExcelModel);
+    });
+
+    // Set print date
+    const d = new Date();
+    if ($('printDate')) {
+      $('printDate').textContent = d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+
+    calculateExcelModel();
+  </script>
+</body>
+
+</html>
